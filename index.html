@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Question</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Poppins", system-ui, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+            circle at top,
+            rgba(88, 28, 135, 0.5),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at bottom,
+            rgba(30, 64, 175, 0.5),
+            transparent 60%
+          ),
+          #020617;
+      }
+
+      .card {
+        background: rgba(3, 7, 18, 0.85);
+        padding: 34px;
+        width: 100%;
+        max-width: 420px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 0 60px rgba(88, 28, 135, 0.4);
+        border: 1px solid rgba(99, 102, 241, 0.25);
+      }
+
+      h1 {
+        margin: 0 0 22px;
+        font-size: 30px;
+        color: #e5e7eb;
+        letter-spacing: 0.5px;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        background: #020617;
+        color: #e5e7eb;
+        font-size: 16px;
+        text-align: center;
+        outline: none;
+      }
+
+      input::placeholder {
+        color: #9ca3af;
+      }
+
+      input:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 14px;
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 30px rgba(124, 58, 237, 0.5);
+      }
+
+      .result {
+        margin-top: 22px;
+        padding: 16px;
+        border-radius: 16px;
+        background: rgba(99, 102, 241, 0.1);
+        color: #e5e7eb;
+        font-size: 16px;
+        font-weight: 600;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>Are you Maomé?</h1>
+
+      <input id="answer" placeholder="yes / no" />
+      <button onclick="checkAnswer()">Send</button>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <script>
+  function checkAnswer() {
+    const value = document
+      .getElementById("answer")
+      .value.trim()
+      .toLowerCase();
+
+    const yesWords = [
+      "yes",
+      "y",
+      "yeah",
+      "ya",
+      "اي",
+      "ايه",
+      "يس",
+      "ok",
+      "okay",
+      "موافق",
+      "تمام",
+    ];
+
+    const noWords = ["no", "nope", "لا", "مو", "مش"];
+
+    const result = document.getElementById("result");
+
+    if (yesWords.some((word) => value.includes(word))) {
+      result.textContent = "I love u so much hope u know that 🤍";
+    } else if (noWords.some((word) => value.includes(word))) {
+      result.textContent = "thats sad.. i want my maomé :(";
+    } else {
+      result.textContent = "I love u so much hope u know that 🤍";
+    }
+
+    result.style.display = "block";
+  }
+</script>
+
+  </body>
+</html>
